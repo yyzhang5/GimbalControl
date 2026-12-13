@@ -1,0 +1,52 @@
+# =====================================================================
+# GimbalControl 仓库 .gitignore
+# 策略：白名单制 —— 只跟踪两个正式 CCS 工程 + 必要 README，其余一律忽略
+# 因此 BIT_SK_CCD_CPU1_V1 / BIT_SK_CCD_CPU2_V1 / 文档记录 / Photos /
+# tools / .metadata / dvt / RemoteSystemsTempFiles 等均不会被跟踪
+# =====================================================================
+
+# 1) 先忽略根目录下所有内容
+/*
+!/.gitignore
+
+# 2) 放行两个正式工程（V1 副本不在放行列表内，自动被忽略）
+!/BIT_SK_CCD_CPU1/
+!/BIT_SK_CCD_CPU2/
+
+# 3) 放行根目录 README
+#    （工程内部的 Readme.txt、Docs/readme.txt、targetConfigs/readme.txt
+#      位于已放行的目录中，无需单独写出）
+!/README*
+!/Readme*
+
+# 4) 如需跟踪根目录其他说明文件，取消对应注释
+# !/VisualServo_Readme.md
+# !/AGENTS_2.md
+
+# =====================================================================
+# 已放行工程内部仍需排除的构建产物（CCS / Eclipse 生成）
+# =====================================================================
+
+# CPU1 的两个构建配置输出目录（仅含 .obj/.d/.asm 副本/makefile 等生成物）
+/BIT_SK_CCD_CPU1/F2837x_RAM/
+/BIT_SK_CCD_CPU1/F2837x_FLASH/
+
+# CPU2 的构建输出目录
+/BIT_SK_CCD_CPU2/Debug/
+
+# CCS 调试启动配置
+**/.launches/
+
+# 通用编译产物 / 临时文件（兜底，防止其他构建配置遗漏）
+*.obj
+*.out
+*.map
+*.lst
+*.pp
+*.o
+*.d
+*.log
+
+# 注意：不要忽略 *.asm，工程内存在手写汇编源文件
+# （F2837x_cmd/F2837xD_CodeStartBranch.asm、F2837xD_usDelay.asm，
+#   CPU2/source/ 下同名文件）
